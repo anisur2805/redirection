@@ -106,8 +106,8 @@ class Red_Source_Flags {
 		if ( isset( $json[ self::FLAG_REGEX ] ) && is_bool( $json[ self::FLAG_REGEX ] ) ) {
 			$this->flag_regex = $json[ self::FLAG_REGEX ] ? true : false;
 
-			if ( $this->flag_regex ) {
-				// Regex auto-disables other things
+			if ( $this->flag_regex && ! isset( $json[ self::FLAG_QUERY ] ) ) {
+				// Regex defaults to exact query matching unless a query flag was given.
 				$this->flag_query = self::QUERY_EXACT;
 			}
 		}
